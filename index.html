@@ -7,14 +7,56 @@
   <title>Weather App</title>
 
   <link rel="stylesheet" href="css/style.css">
-
   <script src="js/app.js" defer></script>
 </head>
 
 <body>
+
+  <header class="top-bar">
+
+    <div class="location">
+      <img src="images/map-pin.svg" class="location-icon" alt="">
+      <span>تهران، تهران</span>
+    </div>
+
+    <p class="date">سه‌شنبه ۱۴ شهریور</p>
+
+  </header>
+
   <main>
-    <h1 id="title">اپلیکیشن آب‌وهوا</h1>
-    <p id="message">در حال آماده‌سازی...</p>
+
+    <section class="weather-card">
+
+      <img
+        src="images/weather-rain.png"
+        alt="باران ملایم"
+        class="weather-icon"
+      >
+
+      <p id="temperature">۱۴°</p>
+
+      <p id="description">باران ملایم</p>
+
+   <div class="temperature-range">
+
+  <p><span id="max" dir="ltr">۲۱°</span> حداکثر</p>
+
+  <p><span id="min" dir="ltr">۱۷°</span> حداقل</p>
+
+</div>
+
+    </section>
+
   </main>
+
+  <div class="waves">
+
+    <img src="images/wave1.png" class="wave wave-one" alt="">
+    <img src="images/wave2.png" class="wave wave-two" alt="">
+    <img src="images/wave3.png" class="wave wave-three" alt="">
+    <img src="images/wave4.png" class="wave wave-four" alt="">
+
+  </div>
+
 </body>
 </html>

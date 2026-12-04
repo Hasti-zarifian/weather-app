@@ -1,4 +1,23 @@
-console.log("به اپلیکیشن آب‌وهوا خوش آمدید!");
-console.log("فایل جاوااسکریپت با موفقیت به HTML متصل شد.");
-const title = document.querySelector("#title");
-title.textContent = "اپلیکیشن آب‌وهوا";
+const weather = {
+  temperature: 14,
+  description: "باران ملایم",
+  min: 17,
+  max: 21
+};
+function renderCurrent(weatherData) {
+
+  const temperature = document.querySelector("#temperature");
+  temperature.textContent = weatherData.temperature + "°";
+
+  const description = document.querySelector("#description");
+  description.textContent = weatherData.description;
+
+  const min = document.querySelector("#min");
+min.textContent = weatherData.min + "°";
+
+ const max = document.querySelector("#max");
+max.textContent = weatherData.max + "°";
+
+}
+
+renderCurrent(weather);
