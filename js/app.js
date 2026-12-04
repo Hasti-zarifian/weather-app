@@ -4,7 +4,6 @@ const weather = {
   min: 17,
   max: 21
 };
-
 function renderCurrent(weatherData) {
 
   const temperature = document.querySelector("#temperature");
