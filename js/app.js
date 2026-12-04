@@ -14,10 +14,10 @@ function renderCurrent(weatherData) {
   description.textContent = weatherData.description;
 
   const min = document.querySelector("#min");
-  min.textContent = "حداقل: " + weatherData.min + "°";
+min.textContent = weatherData.min + "°";
 
-  const max = document.querySelector("#max");
-  max.textContent = "حداکثر: " + weatherData.max + "°";
+ const max = document.querySelector("#max");
+max.textContent = weatherData.max + "°";
 
 }
 
