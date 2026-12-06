@@ -15,9 +15,21 @@
   <header class="top-bar">
 
     <div class="location">
-      <img src="images/map-pin.svg" class="location-icon" alt="">
-      <span>تهران، تهران</span>
-    </div>
+
+  <img src="images/map-pin.svg" class="location-icon" alt="">
+
+  <input
+    type="text"
+    id="city-input"
+    value="تهران، تهران"
+    placeholder="نام شهر"
+    aria-label="جست‌وجوی شهر"
+    autocomplete="off"
+  >
+
+  <div id="city-suggestions" hidden></div>
+
+</div>
 
     <p class="date">سه‌شنبه ۱۴ شهریور</p>
 
@@ -46,7 +58,18 @@
 </div>
 
     </section>
+    <section class="forecast-section">
 
+      <h2 class="forecast-title">
+  <img src="images/calendar.svg" alt="">
+  <span>پیش‌بینی روزهای آینده</span>
+</h2>
+
+      <div id="forecast-list">
+
+      </div>
+
+    </section>
   </main>
 
   <div class="waves">
