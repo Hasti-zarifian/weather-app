@@ -1,5 +1,7 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,70 +18,118 @@
 
     <div class="location">
 
-  <img src="images/map-pin.svg" class="location-icon" alt="">
+      <img
+        src="images/map-pin.svg"
+        class="location-icon"
+        alt=""
+      >
 
-  <input
-    type="text"
-    id="city-input"
-    value="تهران، تهران"
-    placeholder="نام شهر"
-    aria-label="جست‌وجوی شهر"
-    autocomplete="off"
-  >
+      <input
+        type="text"
+        id="city-input"
+        value="تهران، تهران"
+        placeholder="نام شهر"
+        aria-label="جست‌وجوی شهر"
+        autocomplete="off"
+      >
 
-  <div id="city-suggestions" hidden></div>
+      <div id="city-suggestions" hidden></div>
 
-</div>
+    </div>
 
     <p class="date">سه‌شنبه ۱۴ شهریور</p>
 
   </header>
+<div id="loading-screen" class="loading-screen" hidden>
 
+  <img
+    src="images/SpinnerGap.png"
+    class="loading-image"
+    alt="در حال بارگذاری"
+  >
+
+</div>
   <main>
 
+    <!-- آب‌وهوای فعلی -->
     <section class="weather-card">
 
       <img
         src="images/weather-rain.png"
-        alt="باران ملایم"
+        alt=""
         class="weather-icon"
+        style="visibility: hidden"
       >
 
-      <p id="temperature">۱۴°</p>
+      <p id="temperature">--</p>
 
-      <p id="description">باران ملایم</p>
+      <p id="description">
+        در حال دریافت اطلاعات آب‌وهوا...
+      </p>
 
-   <div class="temperature-range">
+      <div class="temperature-range">
 
-  <p><span id="max" dir="ltr">۲۱°</span> حداکثر</p>
+        <p>
+          <span id="max" dir="ltr">--</span>
+          حداکثر
+        </p>
 
-  <p><span id="min" dir="ltr">۱۷°</span> حداقل</p>
-
-</div>
-
-    </section>
-    <section class="forecast-section">
-
-      <h2 class="forecast-title">
-  <img src="images/calendar.svg" alt="">
-  <span>پیش‌بینی روزهای آینده</span>
-</h2>
-
-      <div id="forecast-list">
+        <p>
+          <span id="min" dir="ltr">--</span>
+          حداقل
+        </p>
 
       </div>
 
     </section>
+
+    <!-- پیش‌بینی روزهای آینده -->
+    <section class="forecast-section">
+
+      <h2 class="forecast-title">
+
+        <img src="images/calendar.svg" alt="">
+
+        <span>پیش‌بینی روزهای آینده</span>
+
+      </h2>
+
+      <div id="forecast-list">
+        در حال دریافت پیش‌بینی...
+      </div>
+
+    </section>
+
   </main>
 
   <div class="waves">
 
-    <img src="images/wave1.png" class="wave wave-one" alt="">
-    <img src="images/wave2.png" class="wave wave-two" alt="">
-    <img src="images/wave3.png" class="wave wave-three" alt="">
-    <img src="images/wave4.png" class="wave wave-four" alt="">
+    <img
+      src="images/wave1.png"
+      class="wave wave-one"
+      alt=""
+    >
+
+    <img
+      src="images/wave2.png"
+      class="wave wave-two"
+      alt=""
+    >
+
+    <img
+      src="images/wave3.png"
+      class="wave wave-three"
+      alt=""
+    >
+
+    <img
+      src="images/wave4.png"
+      class="wave wave-four"
+      alt=""
+    >
 
   </div>
 
 </body>
+
 </html>

@@ -1,135 +1,241 @@
 
-// اطلاعات شهرها
+// دریافت اطلاعات آب‌وهوا از Open-Meteo
+async function getWeatherData(latitude, longitude) {
+
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=7`;
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error("خطا در دریافت اطلاعات آب‌وهوا");
+  }
+
+  const data = await response.json();
+
+  return data;
+
+}
+
+
+// تبدیل کد آب‌وهوا به توضیح و آیکون
+function getWeatherInfo(code) {
+
+  if (code === 0) {
+    return {
+      description: "آفتابی",
+      icon: "images/sun-cloud.png"
+    };
+  }
+
+  if ([1, 2, 3].includes(code)) {
+    return {
+      description: "نیمه‌ابری",
+      icon: "images/sun-cloud.png"
+    };
+  }
+
+  if ([45, 48].includes(code)) {
+    return {
+      description: "مه‌آلود",
+      icon: "images/sun-cloud.png"
+    };
+  }
+
+  if ([51, 53, 55, 56, 57].includes(code)) {
+    return {
+      description: "نم‌نم باران",
+      icon: "images/Cloud little rain.png"
+    };
+  }
+
+  if ([61, 63, 65, 66, 67].includes(code)) {
+    return {
+      description: "بارانی",
+      icon: "images/weather-rain.png"
+    };
+  }
+
+  if ([71, 73, 75, 77, 85, 86].includes(code)) {
+    return {
+      description: "برفی",
+      icon: "images/Cloud snow.png"
+    };
+  }
+
+  if ([80, 81, 82].includes(code)) {
+    return {
+      description: "رگبار باران",
+      icon: "images/Cloud angled rain.png"
+    };
+  }
+
+  if ([95, 96, 99].includes(code)) {
+    return {
+      description: "رعد و برق",
+      icon: "images/Cloud 3 zap.png"
+    };
+  }
+
+  return {
+    description: "وضعیت نامشخص",
+    icon: "images/sun-cloud.png"
+  };
+
+}
+
+
+// اطلاعات شهرها و مختصات آن‌ها
 const cities = [
 
   {
     name: "تهران، تهران",
-    weather: {
-      temperature: 14,
-      description: "باران ملایم",
-      min: 17,
-      max: 21,
-      icon: "images/weather-rain.png"
-    },
-    forecast: [
-      { day: "چهارشنبه", icon: "images/Cloud little rain.png", min: "۱۱°", max: "۱۸°" },
-      { day: "پنجشنبه", icon: "images/Cloud mid rain.png", min: "۱۰°", max: "۱۵°" },
-      { day: "جمعه", icon: "images/Cloud 3 zap.png", min: "۷°", max: "۱۲°" },
-      { day: "شنبه", icon: "images/Cloud angled rain.png", min: "۵°", max: "۹°" },
-      { day: "یکشنبه", icon: "images/Sun cloud mid rain.png", min: "۱۱°", max: "۱۴°" },
-      { day: "دوشنبه", icon: "images/sun-cloud.png", min: "۱۷°", max: "۲۴°" }
-    ]
+    latitude: 35.712196,
+    longitude: 51.368447
   },
 
   {
     name: "شیراز، فارس",
-    weather: {
-      temperature: 24,
-      description: "نیمه‌ابری",
-      min: 18,
-      max: 28,
-      icon: "images/sun-cloud.png"
-    },
-    forecast: [
-      { day: "چهارشنبه", icon: "images/sun-cloud.png", min: "۱۸°", max: "۲۸°" },
-      { day: "پنجشنبه", icon: "images/sun-cloud.png", min: "۱۷°", max: "۲۶°" },
-      { day: "جمعه", icon: "images/Sun cloud mid rain.png", min: "۱۵°", max: "۲۳°" },
-      { day: "شنبه", icon: "images/Cloud little rain.png", min: "۱۴°", max: "۲۱°" },
-      { day: "یکشنبه", icon: "images/sun-cloud.png", min: "۱۶°", max: "۲۵°" },
-      { day: "دوشنبه", icon: "images/sun-cloud.png", min: "۱۹°", max: "۲۹°" }
-    ]
+    latitude: 29.61031,
+    longitude: 52.53113
   },
 
   {
     name: "شیروان، خراسان شمالی",
-    weather: {
-      temperature: 12,
-      description: "بارانی",
-      min: 8,
-      max: 16,
-      icon: "images/Cloud little rain.png"
-    },
-    forecast: [
-      { day: "چهارشنبه", icon: "images/Cloud little rain.png", min: "۸°", max: "۱۶°" },
-      { day: "پنجشنبه", icon: "images/Cloud mid rain.png", min: "۷°", max: "۱۴°" },
-      { day: "جمعه", icon: "images/Cloud 3 zap.png", min: "۶°", max: "۱۲°" },
-      { day: "شنبه", icon: "images/Cloud angled rain.png", min: "۵°", max: "۱۱°" },
-      { day: "یکشنبه", icon: "images/sun-cloud.png", min: "۹°", max: "۱۷°" },
-      { day: "دوشنبه", icon: "images/sun-cloud.png", min: "۱۰°", max: "۱۹°" }
-    ]
+    latitude: 37.39669,
+    longitude: 57.92952
   },
 
   {
     name: "شیرگاه، مازندران",
-    weather: {
-      temperature: 19,
-      description: "باران ملایم",
-      min: 15,
-      max: 23,
-      icon: "images/weather-rain.png"
-    },
-    forecast: [
-      { day: "چهارشنبه", icon: "images/Cloud mid rain.png", min: "۱۵°", max: "۲۳°" },
-      { day: "پنجشنبه", icon: "images/Cloud little rain.png", min: "۱۴°", max: "۲۱°" },
-      { day: "جمعه", icon: "images/Cloud angled rain.png", min: "۱۳°", max: "۲۰°" },
-      { day: "شنبه", icon: "images/Cloud 3 zap.png", min: "۱۲°", max: "۱۹°" },
-      { day: "یکشنبه", icon: "images/Sun cloud mid rain.png", min: "۱۵°", max: "۲۴°" },
-      { day: "دوشنبه", icon: "images/sun-cloud.png", min: "۱۶°", max: "۲۵°" }
-    ]
+    latitude: 36.30167,
+    longitude: 52.88194
   },
 
   {
     name: "شیرود، مازندران",
-    weather: {
-      temperature: 21,
-      description: "بارانی",
-      min: 17,
-      max: 25,
-      icon: "images/Cloud mid rain.png"
-    },
-    forecast: [
-      { day: "چهارشنبه", icon: "images/Cloud mid rain.png", min: "۱۷°", max: "۲۵°" },
-      { day: "پنجشنبه", icon: "images/Cloud little rain.png", min: "۱۶°", max: "۲۳°" },
-      { day: "جمعه", icon: "images/Cloud angled rain.png", min: "۱۵°", max: "۲۲°" },
-      { day: "شنبه", icon: "images/Cloud 3 zap.png", min: "۱۴°", max: "۲۰°" },
-      { day: "یکشنبه", icon: "images/Sun cloud mid rain.png", min: "۱۷°", max: "۲۴°" },
-      { day: "دوشنبه", icon: "images/sun-cloud.png", min: "۱۸°", max: "۲۶°" }
-    ]
+    latitude: 36.84500,
+    longitude: 50.78944
   }
 
 ];
 
 
-// نمایش آب‌وهوای فعلی
-function renderCurrent(weatherData) {
+// عناصر صفحه
+const temperature = document.querySelector("#temperature");
+const description = document.querySelector("#description");
+const min = document.querySelector("#min");
+const max = document.querySelector("#max");
 
-  const temperature = document.querySelector("#temperature");
-  temperature.textContent = weatherData.temperature + "°";
+const weatherIcon = document.querySelector(".weather-icon");
 
-  const description = document.querySelector("#description");
-  description.textContent = weatherData.description;
+const forecastList = document.querySelector("#forecast-list");
 
-  const min = document.querySelector("#min");
-  min.textContent = weatherData.min + "°";
+const cityInput = document.querySelector("#city-input");
+const citySuggestions = document.querySelector("#city-suggestions");
 
-  const max = document.querySelector("#max");
-  max.textContent = weatherData.max + "°";
+const loadingScreen = document.querySelector("#loading-screen");
 
-  const weatherIcon = document.querySelector(".weather-icon");
-  weatherIcon.src = weatherData.icon;
-  weatherIcon.alt = weatherData.description;
+let selectedCity = cities[0];
+
+
+// تبدیل دما به عدد فارسی
+function formatTemperature(value) {
+
+  return Math.round(value).toLocaleString("fa-IR");
 
 }
 
 
-// پیدا کردن ظرف پیش‌بینی
-const forecastList = document.querySelector("#forecast-list");
+// تبدیل تاریخ به نام روز فارسی
+function getPersianDay(dateString) {
+
+  const date = new Date(dateString + "T12:00:00");
+
+  return new Intl.DateTimeFormat("fa-IR", {
+    weekday: "long"
+  }).format(date);
+
+}
+
+
+// نمایش Loading
+function showLoading() {
+
+  loadingScreen.hidden = false;
+
+  document.body.classList.add("is-loading");
+
+  temperature.textContent = "...";
+
+  description.textContent = "در حال دریافت اطلاعات آب‌وهوا...";
+
+  min.textContent = "--";
+
+  max.textContent = "--";
+
+  weatherIcon.style.visibility = "hidden";
+
+  forecastList.textContent = "در حال دریافت پیش‌بینی...";
+
+}
+
+
+// مخفی کردن Loading
+function hideLoading() {
+
+  loadingScreen.hidden = true;
+
+  document.body.classList.remove("is-loading");
+
+}
+
+
+// نمایش خطا
+function showError() {
+
+  temperature.textContent = "--";
+
+  description.textContent = navigator.onLine
+    ? "دریافت اطلاعات آب‌وهوا ناموفق بود"
+    : "اتصال اینترنت قطع است";
+
+  min.textContent = "--";
+
+  max.textContent = "--";
+
+  weatherIcon.style.visibility = "hidden";
+
+  forecastList.textContent = "دریافت پیش‌بینی ناموفق بود.";
+
+}
+
+
+// نمایش آب‌وهوای فعلی
+function renderCurrent(weatherData) {
+
+  temperature.textContent =
+    formatTemperature(weatherData.temperature) + "°";
+
+  description.textContent = weatherData.description;
+
+  min.textContent =
+    formatTemperature(weatherData.min) + "°";
+
+  max.textContent =
+    formatTemperature(weatherData.max) + "°";
+
+  weatherIcon.src = weatherData.icon;
+
+  weatherIcon.alt = weatherData.description;
+
+  weatherIcon.style.visibility = "visible";
+
+}
 
 
 // نمایش پیش‌بینی شش روز آینده
 function renderForecast(forecastDays) {
 
-  // پاک کردن ردیف‌های قبلی
   forecastList.textContent = "";
 
   for (const forecast of forecastDays) {
@@ -166,22 +272,99 @@ function renderForecast(forecastDays) {
 }
 
 
-// عناصر جست‌وجوی شهر
-const cityInput = document.querySelector("#city-input");
-const citySuggestions = document.querySelector("#city-suggestions");
-
-let selectedCity = cities[0];
-
-
-// نمایش اطلاعات شهر انتخاب‌شده
-function renderCity(city) {
+// دریافت و نمایش اطلاعات واقعی شهر
+async function renderCity(city) {
 
   selectedCity = city;
 
+  console.log("شهر انتخاب‌شده:", city.name);
+
+  console.log("مختصات:", city.latitude, city.longitude);
+
   cityInput.value = city.name;
 
-  renderCurrent(city.weather);
-  renderForecast(city.forecast);
+  showLoading();
+
+  try {
+
+    // دریافت اطلاعات آب‌وهوا با مختصات شهر
+    const data = await getWeatherData(
+      city.latitude,
+      city.longitude
+    );
+
+    console.log("اطلاعات آب‌وهوا دریافت شد:", data);
+
+
+    // دریافت اطلاعات آب‌وهوای فعلی
+    const currentInfo = getWeatherInfo(
+      data.current.weather_code
+    );
+
+
+    // نمایش آب‌وهوای فعلی
+    renderCurrent({
+
+      temperature: data.current.temperature_2m,
+
+      description: currentInfo.description,
+
+      min: data.daily.temperature_2m_min[0],
+
+      max: data.daily.temperature_2m_max[0],
+
+      icon: currentInfo.icon
+
+    });
+
+
+    // ساخت پیش‌بینی شش روز آینده
+    const forecastDays = data.daily.time.slice(1, 7).map((date, index) => {
+
+      const dayIndex = index + 1;
+
+      const weatherInfo = getWeatherInfo(
+        data.daily.weather_code[dayIndex]
+      );
+
+      return {
+
+        day: getPersianDay(date),
+
+        icon: weatherInfo.icon,
+
+        min: formatTemperature(
+          data.daily.temperature_2m_min[dayIndex]
+        ) + "°",
+
+        max: formatTemperature(
+          data.daily.temperature_2m_max[dayIndex]
+        ) + "°"
+
+      };
+
+    });
+
+
+    // نمایش پیش‌بینی روزهای آینده
+    renderForecast(forecastDays);
+
+  }
+
+  catch (error) {
+
+    console.error("خطا:", error);
+
+    showError();
+
+  }
+
+  finally {
+
+    // پایان Loading در هر شرایطی
+    hideLoading();
+
+  }
 
 }
 
@@ -190,7 +373,9 @@ function renderCity(city) {
 function closeCities() {
 
   citySuggestions.hidden = true;
+
   document.body.classList.remove("search-open");
+
   cityInput.value = selectedCity.name;
 
 }
@@ -200,6 +385,7 @@ function closeCities() {
 function showCities(searchText) {
 
   citySuggestions.textContent = "";
+
   document.body.classList.add("search-open");
 
   for (const city of cities) {
@@ -207,21 +393,29 @@ function showCities(searchText) {
     if (city.name.includes(searchText)) {
 
       const option = document.createElement("button");
+
+      option.type = "button";
+
       option.className = "city-option";
 
       const icon = document.createElement("img");
+
       icon.src = "images/map-pin.svg";
+
       icon.alt = "";
 
       const name = document.createElement("span");
+
       name.textContent = city.name;
 
       option.appendChild(icon);
+
       option.appendChild(name);
 
       option.addEventListener("click", function() {
 
         renderCity(city);
+
         closeCities();
 
       });
@@ -232,7 +426,8 @@ function showCities(searchText) {
 
   }
 
-  citySuggestions.hidden = citySuggestions.children.length === 0;
+  citySuggestions.hidden =
+    citySuggestions.children.length === 0;
 
 }
 
@@ -241,8 +436,11 @@ function showCities(searchText) {
 cityInput.addEventListener("click", function() {
 
   if (!document.body.classList.contains("search-open")) {
+
     cityInput.select();
+
     showCities("");
+
   }
 
 });
@@ -268,5 +466,23 @@ document.addEventListener("click", function(event) {
 });
 
 
-// نمایش اولیه تهران
+// بررسی اتصال مجدد اینترنت
+window.addEventListener("online", function() {
+
+  renderCity(selectedCity);
+
+});
+
+
+// نمایش پیام هنگام قطع اینترنت
+window.addEventListener("offline", function() {
+
+  showError();
+
+  hideLoading();
+
+});
+
+
+// دریافت اولیه آب‌وهوای تهران
 renderCity(cities[0]);

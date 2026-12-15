@@ -165,10 +165,10 @@ main {
   gap: 0;
 }
 
-/* هر ردیف */
+/* هر ردیف پیش‌بینی */
 .forecast-row {
   display: grid;
-  grid-template-columns:1fr 1.8fr 0.6fr 0.6fr;
+  grid-template-columns: 1fr 1.8fr 0.6fr 0.6fr;
   align-items: center;
   gap: 8px;
   padding: 11px 4px;
@@ -226,10 +226,7 @@ main {
 .wave-three { z-index: 3; }
 .wave-four { z-index: 4; }
 
-.wave-four { z-index: 4; }
-
 /* جست‌وجوی شهر */
-
 #city-input {
   width: 100%;
   min-width: 0;
@@ -301,6 +298,7 @@ body.search-open .location {
   filter: brightness(0) invert(55%) sepia(80%)
           saturate(650%) hue-rotate(145deg);
 }
+
 /* نمایش در موبایل */
 @media (max-width: 600px) {
 
@@ -359,4 +357,36 @@ body.search-open .location {
     height: 110px;
   }
 
+}
+/* Loading Screen */
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.loading-screen[hidden] {
+  display: none !important;
+}
+
+.loading-image {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  animation: loading-spin 0.8s linear infinite;
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+body.is-loading main {
+  visibility: hidden;
 }
