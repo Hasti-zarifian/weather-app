@@ -16,28 +16,34 @@ async function getWeatherData(latitude, longitude) {
 
 }
 
-
 // تبدیل کد آب‌وهوا به توضیح و آیکون
-function getWeatherInfo(code) {
+function getWeatherInfo(code, isNight = false) {
 
   if (code === 0) {
     return {
-      description: "آفتابی",
-      icon: "images/sun-cloud.png"
+      description: isNight ? "صاف" : "آفتابی",
+      icon: isNight ? "images/Moon stars.png" : "images/Sun.png"
     };
   }
 
-  if ([1, 2, 3].includes(code)) {
+  if ([1, 2].includes(code)) {
     return {
       description: "نیمه‌ابری",
-      icon: "images/sun-cloud.png"
+      icon: isNight ? "images/Moon cloud.png" : "images/sun-cloud.png"
+    };
+  }
+
+  if (code === 3) {
+    return {
+      description: "ابری",
+      icon: "images/Cloud.png"
     };
   }
 
   if ([45, 48].includes(code)) {
     return {
       description: "مه‌آلود",
-      icon: "images/sun-cloud.png"
+      icon: "images/Cloud.png"
     };
   }
 
@@ -51,7 +57,7 @@ function getWeatherInfo(code) {
   if ([61, 63, 65, 66, 67].includes(code)) {
     return {
       description: "بارانی",
-      icon: "images/weather-rain.png"
+      icon: isNight ? "images/Moon cloud angled rain.png" : "images/weather-rain.png"
     };
   }
 
@@ -65,7 +71,7 @@ function getWeatherInfo(code) {
   if ([80, 81, 82].includes(code)) {
     return {
       description: "رگبار باران",
-      icon: "images/Cloud angled rain.png"
+      icon: isNight ? "images/Moon cloud angled rain.png" : "images/Cloud angled rain.png"
     };
   }
 
@@ -78,11 +84,10 @@ function getWeatherInfo(code) {
 
   return {
     description: "وضعیت نامشخص",
-    icon: "images/sun-cloud.png"
+    icon: "images/Cloud.png"
   };
 
 }
-
 
 // اطلاعات شهرها و مختصات آن‌ها
 const cities = [
@@ -132,17 +137,88 @@ const forecastList = document.querySelector("#forecast-list");
 
 const cityInput = document.querySelector("#city-input");
 const citySuggestions = document.querySelector("#city-suggestions");
+const searchBack = document.querySelector("#search-back");
+const searchClear = document.querySelector("#search-clear");
 
 const loadingScreen = document.querySelector("#loading-screen");
 
-let selectedCity = cities[0];
+const savedCityName = localStorage.getItem("selectedCity");
 
+let selectedCity =
+  cities.find(city => city.name === savedCityName) || cities[0];
+let currentWeatherCode = null;
+let selectedTimeZone = "Asia/Tehran";
+
+// تشخیص تم روز و شب
+function getTheme(hour) {
+
+  if (hour >= 6 && hour < 18) {
+    return "day";
+  } else {
+    return "night";
+  }
+
+}
+// اعمال تم روز و شب
+function applyTheme(hour) {
+
+  const isNight = getTheme(hour) === "night";
+
+  if (isNight) {
+    document.body.classList.add("night");
+  } else {
+    document.body.classList.remove("night");
+  }
+
+  if (currentWeatherCode !== null &&
+      weatherIcon.style.visibility === "visible") {
+
+    const info = getWeatherInfo(currentWeatherCode, isNight);
+
+    weatherIcon.src = info.icon;
+    weatherIcon.alt = info.description;
+    description.textContent = info.description;
+
+  }
+
+}
+
+
+// به‌روزرسانی تاریخ و تم بر اساس منطقه زمانی شهر
+function updateDateAndTheme() {
+
+  const now = new Date();
+
+  // دریافت ساعت محلی شهر انتخاب‌شده
+  const hour = Number(
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: selectedTimeZone,
+      hour: "2-digit",
+      hourCycle: "h23"
+    }).format(now)
+  );
+
+  // اعمال تم روز و شب
+  applyTheme(hour);
+
+  // نمایش تاریخ شمسی شهر انتخاب‌شده
+  document.querySelector(".date").textContent =
+    new Intl.DateTimeFormat("fa-IR", {
+      calendar: "persian",
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      timeZone: selectedTimeZone
+    }).format(now);
+
+}
 
 // تبدیل دما به عدد فارسی
-function formatTemperature(value) {
-
-  return Math.round(value).toLocaleString("fa-IR");
-
+ function formatTemperature(value) {
+   return new Intl.NumberFormat("fa-IR", {
+     minimumFractionDigits: 1,
+     maximumFractionDigits: 20
+   }).format(value === 0 ? 0 : value);
 }
 
 
@@ -235,7 +311,7 @@ function renderCurrent(weatherData) {
 
 // نمایش پیش‌بینی شش روز آینده
 function renderForecast(forecastDays) {
-
+ 
   forecastList.textContent = "";
 
   for (const forecast of forecastDays) {
@@ -254,11 +330,13 @@ function renderForecast(forecastDays) {
 
     const max = document.createElement("span");
     max.className = "forecast-max";
-    max.textContent = forecast.max + " حداکثر";
+    max.textContent =
+    formatTemperature(forecast.max) + "° حداکثر";
 
     const min = document.createElement("span");
     min.className = "forecast-min";
-    min.textContent = forecast.min + " حداقل";
+    min.textContent =
+    formatTemperature(forecast.min) + "° حداقل";
 
     forecastRow.appendChild(day);
     forecastRow.appendChild(icon);
@@ -276,6 +354,7 @@ function renderForecast(forecastDays) {
 async function renderCity(city) {
 
   selectedCity = city;
+  localStorage.setItem("selectedCity", city.name);
 
   console.log("شهر انتخاب‌شده:", city.name);
 
@@ -296,10 +375,19 @@ async function renderCity(city) {
     console.log("اطلاعات آب‌وهوا دریافت شد:", data);
 
 
-    // دریافت اطلاعات آب‌وهوای فعلی
-    const currentInfo = getWeatherInfo(
-      data.current.weather_code
-    );
+    // دریافت منطقه زمانی شهر از API
+selectedTimeZone = data.timezone || "Asia/Tehran";
+
+// دریافت کد آب‌وهوای فعلی
+currentWeatherCode = data.current.weather_code;
+
+// به‌روزرسانی تاریخ و تم بر اساس ساعت شهر
+updateDateAndTheme();
+
+const currentInfo = getWeatherInfo(
+  currentWeatherCode,
+  document.body.classList.contains("night")
+);
 
 
     // نمایش آب‌وهوای فعلی
@@ -333,13 +421,9 @@ async function renderCity(city) {
 
         icon: weatherInfo.icon,
 
-        min: formatTemperature(
-          data.daily.temperature_2m_min[dayIndex]
-        ) + "°",
+        min: data.daily.temperature_2m_min[dayIndex],
 
-        max: formatTemperature(
-          data.daily.temperature_2m_max[dayIndex]
-        ) + "°"
+        max: data.daily.temperature_2m_max[dayIndex]
 
       };
 
@@ -377,9 +461,15 @@ function closeCities() {
   document.body.classList.remove("search-open");
 
   cityInput.value = selectedCity.name;
+  cityInput.placeholder = "نام شهر";
+
+  searchClear.hidden = true;
+
+  if (window.innerWidth <= 600) {
+    cityInput.blur();
+  }
 
 }
-
 
 // نمایش پیشنهاد شهرها
 function showCities(searchText) {
@@ -387,6 +477,13 @@ function showCities(searchText) {
   citySuggestions.textContent = "";
 
   document.body.classList.add("search-open");
+
+  searchClear.hidden = searchText === "";
+
+if (window.innerWidth <= 600 && searchText === "") {
+  citySuggestions.hidden = true;
+  return;
+}
 
   for (const city of cities) {
 
@@ -426,8 +523,16 @@ function showCities(searchText) {
 
   }
 
-  citySuggestions.hidden =
-    citySuggestions.children.length === 0;
+  if (citySuggestions.children.length === 0) {
+  const noResult = document.createElement("p");
+
+  noResult.className = "no-result";
+  noResult.textContent = "شهری پیدا نشد";
+
+  citySuggestions.appendChild(noResult);
+}
+
+citySuggestions.hidden = false;
 
 }
 
@@ -437,14 +542,18 @@ cityInput.addEventListener("click", function() {
 
   if (!document.body.classList.contains("search-open")) {
 
-    cityInput.select();
+    if (window.innerWidth <= 600) {
+      cityInput.value = "";
+      cityInput.placeholder = "جست‌وجوی شهر";
+    } else {
+      cityInput.select();
+    }
 
     showCities("");
 
   }
 
 });
-
 
 // جست‌وجو هنگام تایپ
 cityInput.addEventListener("input", function() {
@@ -483,6 +592,19 @@ window.addEventListener("offline", function() {
 
 });
 
+// دکمه بازگشت
+searchBack.addEventListener("click", function() {
+  closeCities();
+});
+
+// دکمه پاک کردن جست‌وجو
+searchClear.addEventListener("click", function() {
+
+  cityInput.value = "";
+  showCities("");
+  cityInput.focus();
+
+});
 
 // دریافت اولیه آب‌وهوای تهران
-renderCity(cities[0]);
+renderCity(selectedCity);

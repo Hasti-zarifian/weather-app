@@ -18,6 +18,10 @@
 
     <div class="location">
 
+      <button type="button" id="search-back"
+        class="mobile-search-button"
+        aria-label="بازگشت">→</button>
+
       <img
         src="images/map-pin.svg"
         class="location-icon"
@@ -27,7 +31,7 @@
       <input
         type="text"
         id="city-input"
-        value="تهران، تهران"
+        
         placeholder="نام شهر"
         aria-label="جست‌وجوی شهر"
         autocomplete="off"
@@ -35,9 +39,14 @@
 
       <div id="city-suggestions" hidden></div>
 
+      <button type="button" id="search-clear"
+        class="mobile-search-button"
+        aria-label="پاک کردن جست‌وجو"
+        hidden>⊗</button>
+        
     </div>
 
-    <p class="date">سه‌شنبه ۱۴ شهریور</p>
+   <p class="date"></p>
 
   </header>
 <div id="loading-screen" class="loading-screen" hidden>
@@ -61,25 +70,23 @@
         style="visibility: hidden"
       >
 
-      <p id="temperature">--</p>
+      <p id="temperature"></p>
 
-      <p id="description">
-        در حال دریافت اطلاعات آب‌وهوا...
-      </p>
+     <p id="description"></p>
 
       <div class="temperature-range">
 
-        <p>
-          <span id="max" dir="ltr">--</span>
-          حداکثر
-        </p>
+  <p>
+    <span id="max" dir="ltr"></span>
+    حداکثر
+  </p>
 
-        <p>
-          <span id="min" dir="ltr">--</span>
-          حداقل
-        </p>
+  <p>
+    <span id="min" dir="ltr"></span>
+    حداقل
+  </p>
 
-      </div>
+</div>
 
     </section>
 
@@ -94,9 +101,7 @@
 
       </h2>
 
-      <div id="forecast-list">
-        در حال دریافت پیش‌بینی...
-      </div>
+      <div id="forecast-list"></div>
 
     </section>
 
